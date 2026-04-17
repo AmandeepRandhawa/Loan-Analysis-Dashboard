@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Portfolio Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --panel: #fffdf8;
+      --ink: #1f2a37;
+      --muted: #5f6b7a;
+      --accent: #0f766e;
+      --accent-soft: #c7ece7;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --line: #ddd5c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #efe3cf 0, transparent 30%),
+        linear-gradient(135deg, #f7f3eb 0%, #efe7da 45%, #f8f5ee 100%);
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .panel {
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 12px 28px rgba(88, 72, 49, 0.08);
+      backdrop-filter: blur(8px);
+    }
+    .hero-copy {
+      padding: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 0.95;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .callout {
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+      align-content: center;
+      background: linear-gradient(160deg, #0f766e, #134e4a);
+      color: #f7fffd;
+    }
+    .callout strong {
+      font-size: 36px;
+      line-height: 1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .kpi {
+      grid-column: span 3;
+      padding: 20px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .kpi-value {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .kpi-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .wide {
+      grid-column: span 8;
+      padding: 22px;
+    }
+    .mid {
+      grid-column: span 4;
+      padding: 22px;
+    }
+    .half {
+      grid-column: span 6;
+      padding: 22px;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+    }
+    .chart {
+      width: 100%;
+      min-height: 320px;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .legend .a::before { background: var(--accent); }
+    .legend .b::before { background: #d97706; }
+    .legend .c::before { background: var(--danger); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .kpi, .wide, .mid, .half { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="panel hero-copy">
+        <div class="eyebrow">Loan Analysis Project</div>
+        <h1>Lending Portfolio Performance Dashboard</h1>
+        <p class="subtitle">An end-to-end credit portfolio analysis built from the full loan dataset. This dashboard highlights funding scale, portfolio mix, observed bad-loan exposure, geographic concentration, and origination trends.</p>
+      </div>
+      <div class="panel callout">
+        <div>Most funded segment</div>
+        <strong>C</strong>
+        <div>28.74% of total funded amount</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel kpi">
+        <div class="kpi-label">Total Loans</div>
+        <div class="kpi-value">2,260,668</div>
+        <div class="kpi-note">All observed originated records</div>
+      </div>
+      <div class="panel kpi">
+        <div class="kpi-label">Total Funded</div>
+        <div class="kpi-value">$34.00B</div>
+        <div class="kpi-note">Sum of funded amount</div>
+      </div>
+      <div class="panel kpi">
+        <div class="kpi-label">Average Interest</div>
+        <div class="kpi-value">13.09%</div>
+        <div class="kpi-note">Across non-null observations</div>
+      </div>
+      <div class="panel kpi">
+        <div class="kpi-label">Bad Loan Rate</div>
+        <div class="kpi-value">12.74%</div>
+        <div class="kpi-note">Charged off, default, or late loans</div>
+      </div>
+
+      <div class="panel wide">
+        <h2>Status Mix by Funded Amount</h2>
+        <div id="statusChart" class="chart"></div>
+        <div class="legend">
+          <span class="a">Funded amount</span>
+          <span class="b">Average interest rate</span>
+          <span class="c">Bad-loan rate</span>
+        </div>
+      </div>
+
+      <div class="panel mid">
+        <h2>Portfolio Story</h2>
+        <table>
+          <tbody>
+            <tr><th>Average Loan Size</th><td>$15,047</td></tr>
+            <tr><th>Average Annual Income</th><td>$77,992</td></tr>
+            <tr><th>Average DTI</th><td>18.82</td></tr>
+            <tr><th>Top Purpose</th><td>debt_consolidation</td></tr>
+            <tr><th>Top State</th><td>CA</td></tr>
+            <tr><th>Months Covered</th><td>2007-06 to 2018-12</td></tr>
+          </tbody>
+        </table>
+        <div class="footer-note">Bad-loan rate is an observational portfolio quality indicator, not a forward-looking default model.</div>
+      </div>
+
+      <div class="panel half">
+        <h2>Grade Performance</h2>
+        <div id="gradeChart" class="chart"></div>
+      </div>
+
+      <div class="panel half">
+        <h2>Originations Over Time</h2>
+        <div id="trendChart" class="chart"></div>
+      </div>
+
+      <div class="panel half">
+        <h2>Top States by Funding</h2>
+        <table id="stateTable"></table>
+      </div>
+
+      <div class="panel half">
+        <h2>Top Purposes by Funding</h2>
+        <table id="purposeTable"></table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const data = {"metrics": {"total_loans": 2260668, "total_funded": 34004208600.0, "total_funded_billions": 34.0, "avg_loan_amount": 15046.93, "avg_interest_rate": 13.09, "avg_annual_income": 77992.43, "avg_dti": 18.82, "bad_loan_count": 288081, "bad_loan_rate_pct": 12.74, "largest_grade": "C", "largest_grade_share": 28.74, "top_purpose": "debt_consolidation", "top_state": "CA", "issue_month_start": "2007-06", "issue_month_end": "2018-12", "missingness": {"loan_amnt": {"null_count": 0, "null_pct": 0.0}, "funded_amnt": {"null_count": 0, "null_pct": 0.0}, "int_rate": {"null_count": 0, "null_pct": 0.0}, "annual_inc": {"null_count": 4, "null_pct": 0.0}, "dti": {"null_count": 1711, "null_pct": 0.08}, "grade": {"null_count": 0, "null_pct": 0.0}, "sub_grade": {"null_count": 0, "null_pct": 0.0}, "home_ownership": {"null_count": 0, "null_pct": 0.0}, "verification_status": {"null_count": 0, "null_pct": 0.0}, "issue_d": {"null_count": 0, "null_pct": 0.0}, "loan_status": {"null_count": 0, "null_pct": 0.0}, "purpose": {"null_count": 0, "null_pct": 0.0}, "addr_state": {"null_count": 0, "null_pct": 0.0}, "term": {"null_count": 0, "null_pct": 0.0}, "installment": {"null_count": 0, "null_pct": 0.0}, "total_pymnt": {"null_count": 0, "null_pct": 0.0}}}, "status": [{"loan_status": "Fully Paid", "loan_count": 1041952, "funded_amount": 14716206075.0, "total_payment": 17129414361.84, "avg_interest_rate": 12.64, "avg_loan_amount": 14132.49, "bad_loan_count": 0, "bad_loan_rate_pct": 0.0}, {"loan_status": "Current", "loan_count": 919695, "funded_amount": 14609002925.0, "total_payment": 7103742336.92, "avg_interest_rate": 12.76, "avg_loan_amount": 15884.65, "bad_loan_count": 0, "bad_loan_rate_pct": 0.0}, {"loan_status": "Charged Off", "loan_count": 261655, "funded_amount": 4066320900.0, "total_payment": 2152739075.05, "avg_interest_rate": 15.71, "avg_loan_amount": 15548.98, "bad_loan_count": 261655, "bad_loan_rate_pct": 100.0}, {"loan_status": "Late (31-120 days)", "loan_count": 21897, "funded_amount": 366014950.0, "total_payment": 192083190.05, "avg_interest_rate": 15.71, "avg_loan_amount": 16715.3, "bad_loan_count": 21897, "bad_loan_rate_pct": 100.0}, {"loan_status": "In Grace Period", "loan_count": 8952, "funded_amount": 158415150.0, "total_payment": 92346127.83, "avg_interest_rate": 15.23, "avg_loan_amount": 17696.06, "bad_loan_count": 0, "bad_loan_rate_pct": 0.0}, {"loan_status": "Late (16-30 days)", "loan_count": 3737, "funded_amount": 63466375.0, "total_payment": 35026147.78, "avg_interest_rate": 15.49, "avg_loan_amount": 16983.24, "bad_loan_count": 3737, "bad_loan_rate_pct": 100.0}, {"loan_status": "Does not meet the credit policy. Status:Fully Paid", "loan_count": 1988, "funded_amount": 17254600.0, "total_payment": 20952170.07, "avg_interest_rate": 13.98, "avg_loan_amount": 8853.23, "bad_loan_count": 0, "bad_loan_rate_pct": 0.0}, {"loan_status": "Does not meet the credit policy. Status:Charged Off", "loan_count": 761, "funded_amount": 7037825.0, "total_payment": 3666982.07, "avg_interest_rate": 14.6, "avg_loan_amount": 9527.23, "bad_loan_count": 761, "bad_loan_rate_pct": 100.0}, {"loan_status": "Default", "loan_count": 31, "funded_amount": 489800.0, "total_payment": 236987.31, "avg_interest_rate": 16.73, "avg_loan_amount": 15800.0, "bad_loan_count": 31, "bad_loan_rate_pct": 100.0}], "grades": [{"grade": "A", "loan_count": 433027, "funded_amount": 6321329325.0, "total_payment": 4554497000.6, "avg_interest_rate": 7.08, "avg_loan_amount": 14603.34, "bad_loan_count": 15357, "bad_loan_rate_pct": 3.55}, {"grade": "B", "loan_count": 663557, "funded_amount": 9401557325.0, "total_payment": 7323487165.86, "avg_interest_rate": 10.68, "avg_loan_amount": 14173.34, "bad_loan_count": 56750, "bad_loan_rate_pct": 8.55}, {"grade": "C", "loan_count": 650053, "funded_amount": 9773557750.0, "total_payment": 7672843988.25, "avg_interest_rate": 14.14, "avg_loan_amount": 15038.08, "bad_loan_count": 92386, "bad_loan_rate_pct": 14.21}, {"grade": "D", "loan_count": 324424, "funded_amount": 5096087575.0, "total_payment": 4126444776.32, "avg_interest_rate": 18.14, "avg_loan_amount": 15711.98, "bad_loan_count": 65460, "bad_loan_rate_pct": 20.18}, {"grade": "E", "loan_count": 135639, "funded_amount": 2365386850.0, "total_payment": 2106002507.85, "avg_interest_rate": 21.83, "avg_loan_amount": 17453.08, "bad_loan_count": 38087, "bad_loan_rate_pct": 28.08}, {"grade": "F", "loan_count": 41800, "funded_amount": 798480275.0, "total_payment": 730532687.75, "avg_interest_rate": 25.45, "avg_loan_amount": 19124.65, "bad_loan_count": 15190, "bad_loan_rate_pct": 36.34}, {"grade": "G", "loan_count": 12168, "funded_amount": 247809500.0, "total_payment": 216399252.26, "avg_interest_rate": 28.07, "avg_loan_amount": 20383.99, "bad_loan_count": 4851, "bad_loan_rate_pct": 39.87}], "purposes": [{"purpose": "debt_consolidation", "loan_count": 1277877, "funded_amount": 20397134375.0, "total_payment": 16236906417.83, "avg_interest_rate": 13.52, "avg_loan_amount": 15966.7, "bad_loan_count": 176164, "bad_loan_rate_pct": 13.79}, {"purpose": "credit_card", "loan_count": 516971, "funded_amount": 7918298325.0, "total_payment": 6152174611.07, "avg_interest_rate": 11.7, "avg_loan_amount": 15319.73, "bad_loan_count": 53508, "bad_loan_rate_pct": 10.35}, {"purpose": "home_improvement", "loan_count": 150457, "funded_amount": 2205605925.0, "total_payment": 1718096804.86, "avg_interest_rate": 12.62, "avg_loan_amount": 14666.15, "bad_loan_count": 16857, "bad_loan_rate_pct": 11.2}, {"purpose": "other", "loan_count": 139440, "funded_amount": 1460696525.0, "total_payment": 1088985028.45, "avg_interest_rate": 14.24, "avg_loan_amount": 10481.09, "bad_loan_count": 17944, "bad_loan_rate_pct": 12.87}, {"purpose": "major_purchase", "loan_count": 50445, "funded_amount": 639335600.0, "total_payment": 475931921.7, "avg_interest_rate": 12.76, "avg_loan_amount": 12682.43, "bad_loan_count": 6000, "bad_loan_rate_pct": 11.89}, {"purpose": "small_business", "loan_count": 24689, "funded_amount": 404880250.0, "total_payment": 315080324.64, "avg_interest_rate": 15.26, "avg_loan_amount": 16442.69, "bad_loan_count": 4949, "bad_loan_rate_pct": 20.05}, {"purpose": "medical", "loan_count": 27488, "funded_amount": 260306875.0, "total_payment": 193733837.0, "avg_interest_rate": 13.63, "avg_loan_amount": 9474.19, "bad_loan_count": 3686, "bad_loan_rate_pct": 13.41}, {"purpose": "car", "loan_count": 24013, "funded_amount": 225472675.0, "total_payment": 179672282.58, "avg_interest_rate": 12.18, "avg_loan_amount": 9393.72, "bad_loan_count": 2325, "bad_loan_rate_pct": 9.68}, {"purpose": "house", "loan_count": 14136, "funded_amount": 221839600.0, "total_payment": 151521450.3, "avg_interest_rate": 14.4, "avg_loan_amount": 15703.92, "bad_loan_count": 1770, "bad_loan_rate_pct": 12.52}, {"purpose": "moving", "loan_count": 15403, "funded_amount": 129160175.0, "total_payment": 99379793.25, "avg_interest_rate": 14.74, "avg_loan_amount": 8390.81, "bad_loan_count": 2377, "bad_loan_rate_pct": 15.43}], "states": [{"addr_state": "CA", "loan_count": 314533, "funded_amount": 4806351950.0, "total_payment": 3808889271.21, "avg_interest_rate": 12.98, "avg_loan_amount": 15287.68, "bad_loan_count": 41232, "bad_loan_rate_pct": 13.11}, {"addr_state": "TX", "loan_count": 186335, "funded_amount": 2930155075.0, "total_payment": 2304724385.72, "avg_interest_rate": 13.0, "avg_loan_amount": 15730.45, "bad_loan_count": 23550, "bad_loan_rate_pct": 12.64}, {"addr_state": "NY", "loan_count": 186389, "funded_amount": 2766038050.0, "total_payment": 2171386279.02, "avg_interest_rate": 13.26, "avg_loan_amount": 14846.16, "bad_loan_count": 26080, "bad_loan_rate_pct": 13.99}, {"addr_state": "FL", "loan_count": 161991, "funded_amount": 2332060875.0, "total_payment": 1788491109.86, "avg_interest_rate": 13.16, "avg_loan_amount": 14402.25, "bad_loan_count": 22146, "bad_loan_rate_pct": 13.67}, {"addr_state": "IL", "loan_count": 91173, "funded_amount": 1410059775.0, "total_payment": 1112744808.51, "avg_interest_rate": 12.96, "avg_loan_amount": 15470.06, "bad_loan_count": 9999, "bad_loan_rate_pct": 10.97}, {"addr_state": "NJ", "loan_count": 83132, "funded_amount": 1315538050.0, "total_payment": 1029173627.25, "avg_interest_rate": 12.99, "avg_loan_amount": 15832.75, "bad_loan_count": 10918, "bad_loan_rate_pct": 13.13}, {"addr_state": "GA", "loan_count": 74196, "funded_amount": 1136340900.0, "total_payment": 895077388.64, "avg_interest_rate": 13.21, "avg_loan_amount": 15321.46, "bad_loan_count": 8606, "bad_loan_rate_pct": 11.6}, {"addr_state": "PA", "loan_count": 76939, "funded_amount": 1131593850.0, "total_payment": 893322614.1, "avg_interest_rate": 13.15, "avg_loan_amount": 14712.8, "bad_loan_count": 10152, "bad_loan_rate_pct": 13.19}, {"addr_state": "OH", "loan_count": 75132, "funded_amount": 1076886475.0, "total_payment": 849543973.94, "avg_interest_rate": 13.14, "avg_loan_amount": 14336.67, "bad_loan_count": 9493, "bad_loan_rate_pct": 12.64}, {"addr_state": "VA", "loan_count": 62954, "funded_amount": 1012674150.0, "total_payment": 808719505.14, "avg_interest_rate": 13.11, "avg_loan_amount": 16091.37, "bad_loan_count": 8124, "bad_loan_rate_pct": 12.9}], "monthly": [{"issue_month": "2007-06", "loan_count": 24, "funded_amount": 91850.0, "total_payment": 103713.97, "avg_interest_rate": 9.81, "avg_loan_amount": 3827.08, "bad_loan_count": 3, "bad_loan_rate_pct": 12.5}, {"issue_month": "2007-07", "loan_count": 63, "funded_amount": 332100.0, "total_payment": 351241.65, "avg_interest_rate": 11.16, "avg_loan_amount": 5528.97, "bad_loan_count": 7, "bad_loan_rate_pct": 11.11}, {"issue_month": "2007-08", "loan_count": 74, "funded_amount": 488600.0, "total_payment": 487503.18, "avg_interest_rate": 11.54, "avg_loan_amount": 6963.51, "bad_loan_count": 20, "bad_loan_rate_pct": 27.03}, {"issue_month": "2007-09", "loan_count": 53, "funded_amount": 372950.0, "total_payment": 378613.86, "avg_interest_rate": 12.46, "avg_loan_amount": 7036.79, "bad_loan_count": 13, "bad_loan_rate_pct": 24.53}, {"issue_month": "2007-10", "loan_count": 105, "funded_amount": 682875.0, "total_payment": 665806.88, "avg_interest_rate": 12.44, "avg_loan_amount": 7173.57, "bad_loan_count": 34, "bad_loan_rate_pct": 32.38}, {"issue_month": "2007-11", "loan_count": 112, "funded_amount": 995950.0, "total_payment": 941245.58, "avg_interest_rate": 11.96, "avg_loan_amount": 9005.8, "bad_loan_count": 34, "bad_loan_rate_pct": 30.36}, {"issue_month": "2007-12", "loan_count": 172, "funded_amount": 1827225.0, "total_payment": 1796296.46, "avg_interest_rate": 11.81, "avg_loan_amount": 10971.95, "bad_loan_count": 47, "bad_loan_rate_pct": 27.33}, {"issue_month": "2008-01", "loan_count": 305, "funded_amount": 2902250.0, "total_payment": 2785352.21, "avg_interest_rate": 11.72, "avg_loan_amount": 9593.44, "bad_loan_count": 84, "bad_loan_rate_pct": 27.54}, {"issue_month": "2008-02", "loan_count": 306, "funded_amount": 2951225.0, "total_payment": 2997264.81, "avg_interest_rate": 12.2, "avg_loan_amount": 9670.67, "bad_loan_count": 61, "bad_loan_rate_pct": 19.93}, {"issue_month": "2008-03", "loan_count": 402, "funded_amount": 4150050.0, "total_payment": 4179045.8, "avg_interest_rate": 12.31, "avg_loan_amount": 10323.51, "bad_loan_count": 89, "bad_loan_rate_pct": 22.14}, {"issue_month": "2008-04", "loan_count": 259, "funded_amount": 1811025.0, "total_payment": 1917464.05, "avg_interest_rate": 12.38, "avg_loan_amount": 9397.2, "bad_loan_count": 63, "bad_loan_rate_pct": 24.32}, {"issue_month": "2008-05", "loan_count": 115, "funded_amount": 582000.0, "total_payment": 618540.86, "avg_interest_rate": 11.55, "avg_loan_amount": 5468.7, "bad_loan_count": 25, "bad_loan_rate_pct": 21.74}, {"issue_month": "2008-06", "loan_count": 124, "funded_amount": 654975.0, "total_payment": 668196.22, "avg_interest_rate": 11.32, "avg_loan_amount": 5323.99, "bad_loan_count": 22, "bad_loan_rate_pct": 17.74}, {"issue_month": "2008-07", "loan_count": 141, "funded_amount": 809250.0, "total_payment": 819067.48, "avg_interest_rate": 11.91, "avg_loan_amount": 6074.29, "bad_loan_count": 30, "bad_loan_rate_pct": 21.28}, {"issue_month": "2008-08", "loan_count": 100, "funded_amount": 468450.0, "total_payment": 509185.69, "avg_interest_rate": 12.42, "avg_loan_amount": 5924.5, "bad_loan_count": 12, "bad_loan_rate_pct": 12.0}, {"issue_month": "2008-09", "loan_count": 57, "funded_amount": 270950.0, "total_payment": 287310.58, "avg_interest_rate": 12.73, "avg_loan_amount": 5573.25, "bad_loan_count": 10, "bad_loan_rate_pct": 17.54}, {"issue_month": "2008-10", "loan_count": 122, "funded_amount": 945400.0, "total_payment": 980321.6, "avg_interest_rate": 11.9, "avg_loan_amount": 7889.75, "bad_loan_count": 21, "bad_loan_rate_pct": 17.21}, {"issue_month": "2008-11", "loan_count": 209, "funded_amount": 2008675.0, "total_payment": 2009886.82, "avg_interest_rate": 11.9, "avg_loan_amount": 9879.9, "bad_loan_count": 39, "bad_loan_rate_pct": 18.66}, {"issue_month": "2008-12", "loan_count": 253, "funded_amount": 2420775.0, "total_payment": 2576039.24, "avg_interest_rate": 12.2, "avg_loan_amount": 10146.15, "bad_loan_count": 40, "bad_loan_rate_pct": 15.81}, {"issue_month": "2009-01", "loan_count": 269, "funded_amount": 2469700.0, "total_payment": 2631698.29, "avg_interest_rate": 12.37, "avg_loan_amount": 9182.62, "bad_loan_count": 41, "bad_loan_rate_pct": 15.24}, {"issue_month": "2009-02", "loan_count": 302, "funded_amount": 2708950.0, "total_payment": 2963782.88, "avg_interest_rate": 12.99, "avg_loan_amount": 8989.82, "bad_loan_count": 41, "bad_loan_rate_pct": 13.58}, {"issue_month": "2009-03", "loan_count": 324, "funded_amount": 3061300.0, "total_payment": 3358816.99, "avg_interest_rate": 12.94, "avg_loan_amount": 9448.46, "bad_loan_count": 41, "bad_loan_rate_pct": 12.65}, {"issue_month": "2009-04", "loan_count": 333, "funded_amount": 3071350.0, "total_payment": 3268089.7, "avg_interest_rate": 12.59, "avg_loan_amount": 9247.67, "bad_loan_count": 49, "bad_loan_rate_pct": 14.71}, {"issue_month": "2009-05", "loan_count": 359, "funded_amount": 3351250.0, "total_payment": 3615067.13, "avg_interest_rate": 12.18, "avg_loan_amount": 9591.36, "bad_loan_count": 51, "bad_loan_rate_pct": 14.21}, {"issue_month": "2009-06", "loan_count": 406, "funded_amount": 3591925.0, "total_payment": 3836647.4, "avg_interest_rate": 11.99, "avg_loan_amount": 8848.03, "bad_loan_count": 58, "bad_loan_rate_pct": 14.29}, {"issue_month": "2009-07", "loan_count": 411, "funded_amount": 3876125.0, "total_payment": 4151835.87, "avg_interest_rate": 12.21, "avg_loan_amount": 9431.02, "bad_loan_count": 58, "bad_loan_rate_pct": 14.11}, {"issue_month": "2009-08", "loan_count": 446, "funded_amount": 4316075.0, "total_payment": 4684763.19, "avg_interest_rate": 12.19, "avg_loan_amount": 9683.07, "bad_loan_count": 50, "bad_loan_rate_pct": 11.21}, {"issue_month": "2009-09", "loan_count": 507, "funded_amount": 5103275.0, "total_payment": 5521478.61, "avg_interest_rate": 12.39, "avg_loan_amount": 10073.42, "bad_loan_count": 66, "bad_loan_rate_pct": 13.02}, {"issue_month": "2009-10", "loan_count": 604, "funded_amount": 6289450.0, "total_payment": 6629185.34, "avg_interest_rate": 12.59, "avg_loan_amount": 10413.0, "bad_loan_count": 100, "bad_loan_rate_pct": 16.56}, {"issue_month": "2009-11", "loan_count": 662, "funded_amount": 6848875.0, "total_payment": 7363591.9, "avg_interest_rate": 12.51, "avg_loan_amount": 10345.73, "bad_loan_count": 97, "bad_loan_rate_pct": 14.65}, {"issue_month": "2009-12", "loan_count": 658, "funded_amount": 7126475.0, "total_payment": 7917720.96, "avg_interest_rate": 12.43, "avg_loan_amount": 10830.51, "bad_loan_count": 71, "bad_loan_rate_pct": 10.79}, {"issue_month": "2010-01", "loan_count": 662, "funded_amount": 7385950.0, "total_payment": 8061605.97, "avg_interest_rate": 12.44, "avg_loan_amount": 11157.02, "bad_loan_count": 92, "bad_loan_rate_pct": 13.9}, {"issue_month": "2010-02", "loan_count": 682, "funded_amount": 7456975.0, "total_payment": 8264298.67, "avg_interest_rate": 11.76, "avg_loan_amount": 10938.42, "bad_loan_count": 75, "bad_loan_rate_pct": 11.0}, {"issue_month": "2010-03", "loan_count": 828, "funded_amount": 8664750.0, "total_payment": 9593137.85, "avg_interest_rate": 11.9, "avg_loan_amount": 10464.67, "bad_loan_count": 87, "bad_loan_rate_pct": 10.51}, {"issue_month": "2010-04", "loan_count": 912, "funded_amount": 9510575.0, "total_payment": 10439173.6, "avg_interest_rate": 11.82, "avg_loan_amount": 10428.26, "bad_loan_count": 101, "bad_loan_rate_pct": 11.07}, {"issue_month": "2010-05", "loan_count": 989, "funded_amount": 10044250.0, "total_payment": 10945431.67, "avg_interest_rate": 11.97, "avg_loan_amount": 10726.14, "bad_loan_count": 144, "bad_loan_rate_pct": 14.56}, {"issue_month": "2010-06", "loan_count": 1105, "funded_amount": 10038975.0, "total_payment": 11321123.89, "avg_interest_rate": 12.59, "avg_loan_amount": 10108.19, "bad_loan_count": 196, "bad_loan_rate_pct": 17.74}, {"issue_month": "2010-07", "loan_count": 1204, "funded_amount": 11517600.0, "total_payment": 13129132.26, "avg_interest_rate": 12.36, "avg_loan_amount": 9914.04, "bad_loan_count": 159, "bad_loan_rate_pct": 13.21}, {"issue_month": "2010-08", "loan_count": 1175, "funded_amount": 12021775.0, "total_payment": 13723348.42, "avg_interest_rate": 12.96, "avg_loan_amount": 10299.47, "bad_loan_count": 172, "bad_loan_rate_pct": 14.64}, {"issue_month": "2010-09", "loan_count": 1189, "funded_amount": 12039675.0, "total_payment": 13507052.45, "avg_interest_rate": 12.6, "avg_loan_amount": 10304.96, "bad_loan_count": 206, "bad_loan_rate_pct": 17.33}, {"issue_month": "2010-10", "loan_count": 1232, "funded_amount": 12645175.0, "total_payment": 14208586.77, "avg_interest_rate": 11.9, "avg_loan_amount": 10659.19, "bad_loan_count": 189, "bad_loan_rate_pct": 15.34}, {"issue_month": "2010-11", "loan_count": 1224, "funded_amount": 11640050.0, "total_payment": 12730274.55, "avg_interest_rate": 10.87, "avg_loan_amount": 11014.28, "bad_loan_count": 175, "bad_loan_rate_pct": 14.3}, {"issue_month": "2010-12", "loan_count": 1335, "funded_amount": 13385425.0, "total_payment": 14946921.81, "avg_interest_rate": 10.91, "avg_loan_amount": 10703.37, "bad_loan_count": 161, "bad_loan_rate_pct": 12.06}, {"issue_month": "2011-01", "loan_count": 1380, "funded_amount": 14817775.0, "total_payment": 16551077.32, "avg_interest_rate": 11.11, "avg_loan_amount": 10742.45, "bad_loan_count": 186, "bad_loan_rate_pct": 13.48}, {"issue_month": "2011-02", "loan_count": 1298, "funded_amount": 14601275.0, "total_payment": 16607297.94, "avg_interest_rate": 11.69, "avg_loan_amount": 11249.06, "bad_loan_count": 169, "bad_loan_rate_pct": 13.02}, {"issue_month": "2011-03", "loan_count": 1448, "funded_amount": 16529850.0, "total_payment": 18764139.29, "avg_interest_rate": 11.96, "avg_loan_amount": 11441.52, "bad_loan_count": 210, "bad_loan_rate_pct": 14.5}, {"issue_month": "2011-04", "loan_count": 1563, "funded_amount": 17520000.0, "total_payment": 19561060.04, "avg_interest_rate": 11.72, "avg_loan_amount": 11223.34, "bad_loan_count": 222, "bad_loan_rate_pct": 14.2}, {"issue_month": "2011-05", "loan_count": 1704, "funded_amount": 18531675.0, "total_payment": 20868047.46, "avg_interest_rate": 12.65, "avg_loan_amount": 11342.69, "bad_loan_count": 290, "bad_loan_rate_pct": 17.02}, {"issue_month": "2011-06", "loan_count": 1835, "funded_amount": 20012025.0, "total_payment": 22578036.27, "avg_interest_rate": 12.33, "avg_loan_amount": 11411.55, "bad_loan_count": 271, "bad_loan_rate_pct": 14.77}, {"issue_month": "2011-07", "loan_count": 1875, "funded_amount": 20565600.0, "total_payment": 23017051.85, "avg_interest_rate": 12.38, "avg_loan_amount": 11380.05, "bad_loan_count": 282, "bad_loan_rate_pct": 15.04}, {"issue_month": "2011-08", "loan_count": 1934, "funded_amount": 23017875.0, "total_payment": 26204165.06, "avg_interest_rate": 12.17, "avg_loan_amount": 12020.44, "bad_loan_count": 271, "bad_loan_rate_pct": 14.01}, {"issue_month": "2011-09", "loan_count": 2067, "funded_amount": 24945400.0, "total_payment": 27592821.71, "avg_interest_rate": 11.77, "avg_loan_amount": 12500.07, "bad_loan_count": 308, "bad_loan_rate_pct": 14.9}, {"issue_month": "2011-10", "loan_count": 2118, "funded_amount": 27482550.0, "total_payment": 31120080.96, "avg_interest_rate": 12.16, "avg_loan_amount": 12975.71, "bad_loan_count": 313, "bad_loan_rate_pct": 14.78}, {"issue_month": "2011-11", "loan_count": 2232, "funded_amount": 28332600.0, "total_payment": 31481572.82, "avg_interest_rate": 12.57, "avg_loan_amount": 12693.82, "bad_loan_count": 344, "bad_loan_rate_pct": 15.41}, {"issue_month": "2011-12", "loan_count": 2267, "funded_amount": 31007025.0, "total_payment": 35055163.81, "avg_interest_rate": 13.35, "avg_loan_amount": 13957.87, "bad_loan_count": 431, "bad_loan_rate_pct": 19.01}, {"issue_month": "2012-01", "loan_count": 2602, "funded_amount": 34000575.0, "total_payment": 37317591.08, "avg_interest_rate": 12.49, "avg_loan_amount": 13151.6, "bad_loan_count": 440, "bad_loan_rate_pct": 16.91}, {"issue_month": "2012-02", "loan_count": 2560, "funded_amount": 36058175.0, "total_payment": 39622391.93, "avg_interest_rate": 12.57, "avg_loan_amount": 14085.22, "bad_loan_count": 421, "bad_loan_rate_pct": 16.45}, {"issue_month": "2012-03", "loan_count": 2914, "funded_amount": 39536300.0, "total_payment": 43934179.48, "avg_interest_rate": 12.44, "avg_loan_amount": 13567.71, "bad_loan_count": 443, "bad_loan_rate_pct": 15.2}, {"issue_month": "2012-04", "loan_count": 3230, "funded_amount": 42051125.0, "total_payment": 46726393.94, "avg_interest_rate": 12.81, "avg_loan_amount": 13018.92, "bad_loan_count": 496, "bad_loan_rate_pct": 15.36}, {"issue_month": "2012-05", "loan_count": 3400, "funded_amount": 45090825.0, "total_payment": 50063368.52, "avg_interest_rate": 12.99, "avg_loan_amount": 13262.01, "bad_loan_count": 569, "bad_loan_rate_pct": 16.74}, {"issue_month": "2012-06", "loan_count": 3817, "funded_amount": 50211950.0, "total_payment": 55694542.62, "avg_interest_rate": 13.82, "avg_loan_amount": 13158.05, "bad_loan_count": 714, "bad_loan_rate_pct": 18.71}, {"issue_month": "2012-07", "loan_count": 4627, "funded_amount": 60067825.0, "total_payment": 67270473.85, "avg_interest_rate": 13.97, "avg_loan_amount": 13031.02, "bad_loan_count": 819, "bad_loan_rate_pct": 17.7}, {"issue_month": "2012-08", "loan_count": 5419, "funded_amount": 70078650.0, "total_payment": 78724071.04, "avg_interest_rate": 13.74, "avg_loan_amount": 12932.03, "bad_loan_count": 884, "bad_loan_rate_pct": 16.31}, {"issue_month": "2012-09", "loan_count": 6087, "funded_amount": 77027750.0, "total_payment": 87101889.48, "avg_interest_rate": 13.81, "avg_loan_amount": 12654.47, "bad_loan_count": 951, "bad_loan_rate_pct": 15.62}, {"issue_month": "2012-10", "loan_count": 6263, "funded_amount": 82032650.0, "total_payment": 92959373.18, "avg_interest_rate": 14.03, "avg_loan_amount": 13099.49, "bad_loan_count": 962, "bad_loan_rate_pct": 15.36}, {"issue_month": "2012-11", "loan_count": 6382, "funded_amount": 87696350.0, "total_payment": 100266204.43, "avg_interest_rate": 14.41, "avg_loan_amount": 13741.2, "bad_loan_count": 1029, "bad_loan_rate_pct": 16.12}, {"issue_month": "2012-12", "loan_count": 6066, "funded_amount": 94090450.0, "total_payment": 107391792.51, "avg_interest_rate": 14.11, "avg_loan_amount": 15511.12, "bad_loan_count": 916, "bad_loan_rate_pct": 15.1}, {"issue_month": "2013-01", "loan_count": 6872, "funded_amount": 105074375.0, "total_payment": 118991042.74, "avg_interest_rate": 14.19, "avg_loan_amount": 15290.22, "bad_loan_count": 1050, "bad_loan_rate_pct": 15.28}, {"issue_month": "2013-02", "loan_count": 7561, "funded_amount": 120171375.0, "total_payment": 136555687.84, "avg_interest_rate": 14.0, "avg_loan_amount": 15893.58, "bad_loan_count": 1160, "bad_loan_rate_pct": 15.34}, {"issue_month": "2013-03", "loan_count": 8273, "funded_amount": 127639650.0, "total_payment": 145831333.11, "avg_interest_rate": 14.21, "avg_loan_amount": 15428.93, "bad_loan_count": 1200, "bad_loan_rate_pct": 14.51}, {"issue_month": "2013-04", "loan_count": 9419, "funded_amount": 140125775.0, "total_payment": 158878201.76, "avg_interest_rate": 14.61, "avg_loan_amount": 14876.93, "bad_loan_count": 1504, "bad_loan_rate_pct": 15.97}, {"issue_month": "2013-05", "loan_count": 10350, "funded_amount": 148036475.0, "total_payment": 169441142.56, "avg_interest_rate": 15.05, "avg_loan_amount": 14303.04, "bad_loan_count": 1720, "bad_loan_rate_pct": 16.62}, {"issue_month": "2013-06", "loan_count": 10899, "funded_amount": 158063125.0, "total_payment": 180689314.36, "avg_interest_rate": 14.88, "avg_loan_amount": 14502.56, "bad_loan_count": 1761, "bad_loan_rate_pct": 16.16}, {"issue_month": "2013-07", "loan_count": 11910, "funded_amount": 170776825.0, "total_payment": 195404319.64, "avg_interest_rate": 14.45, "avg_loan_amount": 14338.94, "bad_loan_count": 1854, "bad_loan_rate_pct": 15.57}, {"issue_month": "2013-08", "loan_count": 12674, "funded_amount": 180032675.0, "total_payment": 206494258.37, "avg_interest_rate": 14.63, "avg_loan_amount": 14204.88, "bad_loan_count": 1942, "bad_loan_rate_pct": 15.32}, {"issue_month": "2013-09", "loan_count": 12987, "funded_amount": 187909500.0, "total_payment": 215855686.24, "avg_interest_rate": 14.81, "avg_loan_amount": 14469.17, "bad_loan_count": 2052, "bad_loan_rate_pct": 15.8}, {"issue_month": "2013-10", "loan_count": 14129, "funded_amount": 204771925.0, "total_payment": 235241018.59, "avg_interest_rate": 14.76, "avg_loan_amount": 14493.02, "bad_loan_count": 2217, "bad_loan_rate_pct": 15.69}, {"issue_month": "2013-11", "loan_count": 14720, "funded_amount": 215992725.0, "total_payment": 245649823.25, "avg_interest_rate": 14.24, "avg_loan_amount": 14673.42, "bad_loan_count": 2266, "bad_loan_rate_pct": 15.39}, {"issue_month": "2013-12", "loan_count": 15020, "funded_amount": 224165125.0, "total_payment": 254529476.15, "avg_interest_rate": 14.29, "avg_loan_amount": 14924.44, "bad_loan_count": 2306, "bad_loan_rate_pct": 15.35}, {"issue_month": "2014-01", "loan_count": 15628, "funded_amount": 232715325.0, "total_payment": 263839084.44, "avg_interest_rate": 14.21, "avg_loan_amount": 14890.92, "bad_loan_count": 2490, "bad_loan_rate_pct": 15.93}, {"issue_month": "2014-02", "loan_count": 15269, "funded_amount": 230086925.0, "total_payment": 261376042.56, "avg_interest_rate": 14.31, "avg_loan_amount": 15068.89, "bad_loan_count": 2540, "bad_loan_rate_pct": 16.64}, {"issue_month": "2014-03", "loan_count": 16513, "funded_amount": 245762800.0, "total_payment": 278600247.88, "avg_interest_rate": 14.45, "avg_loan_amount": 14882.99, "bad_loan_count": 2765, "bad_loan_rate_pct": 16.74}, {"issue_month": "2014-04", "loan_count": 19071, "funded_amount": 281179575.0, "total_payment": 317639217.6, "avg_interest_rate": 14.4, "avg_loan_amount": 14743.83, "bad_loan_count": 3347, "bad_loan_rate_pct": 17.55}, {"issue_month": "2014-05", "loan_count": 19099, "funded_amount": 280661600.0, "total_payment": 313877438.78, "avg_interest_rate": 13.96, "avg_loan_amount": 14695.09, "bad_loan_count": 3339, "bad_loan_rate_pct": 17.48}, {"issue_month": "2014-06", "loan_count": 17179, "funded_amount": 255898875.0, "total_payment": 284501478.67, "avg_interest_rate": 13.85, "avg_loan_amount": 14896.03, "bad_loan_count": 3149, "bad_loan_rate_pct": 18.33}, {"issue_month": "2014-07", "loan_count": 29306, "funded_amount": 433044725.0, "total_payment": 480590626.68, "avg_interest_rate": 13.92, "avg_loan_amount": 14776.66, "bad_loan_count": 5218, "bad_loan_rate_pct": 17.81}, {"issue_month": "2014-08", "loan_count": 18814, "funded_amount": 281426975.0, "total_payment": 309919453.75, "avg_interest_rate": 13.89, "avg_loan_amount": 14958.38, "bad_loan_count": 3367, "bad_loan_rate_pct": 17.9}, {"issue_month": "2014-09", "loan_count": 10606, "funded_amount": 159444175.0, "total_payment": 174372210.98, "avg_interest_rate": 13.39, "avg_loan_amount": 15033.39, "bad_loan_count": 1894, "bad_loan_rate_pct": 17.86}, {"issue_month": "2014-10", "loan_count": 38783, "funded_amount": 571760975.0, "total_payment": 620983390.69, "avg_interest_rate": 13.3, "avg_loan_amount": 14742.57, "bad_loan_count": 7169, "bad_loan_rate_pct": 18.48}, {"issue_month": "2014-11", "loan_count": 25054, "funded_amount": 373466650.0, "total_payment": 404709843.24, "avg_interest_rate": 13.09, "avg_loan_amount": 14906.47, "bad_loan_count": 4464, "bad_loan_rate_pct": 17.82}, {"issue_month": "2014-12", "loan_count": 10307, "funded_amount": 158391575.0, "total_payment": 171260888.77, "avg_interest_rate": 12.71, "avg_loan_amount": 15367.38, "bad_loan_count": 1748, "bad_loan_rate_pct": 16.96}, {"issue_month": "2015-01", "loan_count": 35107, "funded_amount": 533132575.0, "total_payment": 569031429.14, "avg_interest_rate": 13.05, "avg_loan_amount": 15185.93, "bad_loan_count": 6531, "bad_loan_rate_pct": 18.6}, {"issue_month": "2015-02", "loan_count": 23770, "funded_amount": 366908525.0, "total_payment": 390255563.17, "avg_interest_rate": 12.73, "avg_loan_amount": 15435.78, "bad_loan_count": 4244, "bad_loan_rate_pct": 17.85}, {"issue_month": "2015-03", "loan_count": 25400, "funded_amount": 390003275.0, "total_payment": 410751933.7, "avg_interest_rate": 12.77, "avg_loan_amount": 15354.46, "bad_loan_count": 4831, "bad_loan_rate_pct": 19.02}, {"issue_month": "2015-04", "loan_count": 35427, "funded_amount": 539401075.0, "total_payment": 566688006.87, "avg_interest_rate": 12.79, "avg_loan_amount": 15225.71, "bad_loan_count": 6606, "bad_loan_rate_pct": 18.65}, {"issue_month": "2015-05", "loan_count": 31913, "funded_amount": 483189475.0, "total_payment": 503145814.61, "avg_interest_rate": 12.75, "avg_loan_amount": 15140.84, "bad_loan_count": 5958, "bad_loan_rate_pct": 18.67}, {"issue_month": "2015-06", "loan_count": 28485, "funded_amount": 429777175.0, "total_payment": 445333790.05, "avg_interest_rate": 12.76, "avg_loan_amount": 15087.84, "bad_loan_count": 5374, "bad_loan_rate_pct": 18.87}, {"issue_month": "2015-07", "loan_count": 45962, "funded_amount": 696238600.0, "total_payment": 718270541.04, "avg_interest_rate": 12.71, "avg_loan_amount": 15148.14, "bad_loan_count": 8418, "bad_loan_rate_pct": 18.32}, {"issue_month": "2015-08", "loan_count": 35886, "funded_amount": 555331400.0, "total_payment": 570562809.18, "avg_interest_rate": 12.59, "avg_loan_amount": 15474.88, "bad_loan_count": 6449, "bad_loan_rate_pct": 17.97}, {"issue_month": "2015-09", "loan_count": 28641, "funded_amount": 450246800.0, "total_payment": 459034051.19, "avg_interest_rate": 12.66, "avg_loan_amount": 15720.36, "bad_loan_count": 5280, "bad_loan_rate_pct": 18.44}, {"issue_month": "2015-10", "loan_count": 48631, "funded_amount": 738221400.0, "total_payment": 750964335.52, "avg_interest_rate": 12.28, "avg_loan_amount": 15180.06, "bad_loan_count": 8347, "bad_loan_rate_pct": 17.16}, {"issue_month": "2015-11", "loan_count": 37530, "funded_amount": 567247325.0, "total_payment": 568924358.74, "avg_interest_rate": 12.17, "avg_loan_amount": 15114.5, "bad_loan_count": 6673, "bad_loan_rate_pct": 17.78}, {"issue_month": "2015-12", "loan_count": 44343, "funded_amount": 667910550.0, "total_payment": 662515839.74, "avg_interest_rate": 12.28, "avg_loan_amount": 15062.37, "bad_loan_count": 8372, "bad_loan_rate_pct": 18.88}, {"issue_month": "2016-01", "loan_count": 32366, "funded_amount": 518403400.0, "total_payment": 516559116.96, "avg_interest_rate": 12.29, "avg_loan_amount": 16016.91, "bad_loan_count": 5693, "bad_loan_rate_pct": 17.59}, {"issue_month": "2016-02", "loan_count": 39529, "funded_amount": 619446250.0, "total_payment": 617738088.66, "avg_interest_rate": 12.55, "avg_loan_amount": 15670.68, "bad_loan_count": 7023, "bad_loan_rate_pct": 17.77}, {"issue_month": "2016-03", "loan_count": 61992, "funded_amount": 949367550.0, "total_payment": 929116457.55, "avg_interest_rate": 12.53, "avg_loan_amount": 15314.36, "bad_loan_count": 11089, "bad_loan_rate_pct": 17.89}, {"issue_month": "2016-04", "loan_count": 36432, "funded_amount": 537278275.0, "total_payment": 523859273.8, "avg_interest_rate": 12.43, "avg_loan_amount": 14747.43, "bad_loan_count": 6465, "bad_loan_rate_pct": 17.75}, {"issue_month": "2016-05", "loan_count": 28403, "funded_amount": 417538850.0, "total_payment": 399832261.62, "avg_interest_rate": 12.5, "avg_loan_amount": 14700.52, "bad_loan_count": 5019, "bad_loan_rate_pct": 17.67}, {"issue_month": "2016-06", "loan_count": 33019, "funded_amount": 488595850.0, "total_payment": 462719412.76, "avg_interest_rate": 12.51, "avg_loan_amount": 14798.26, "bad_loan_count": 5345, "bad_loan_rate_pct": 16.19}, {"issue_month": "2016-07", "loan_count": 34696, "funded_amount": 488020900.0, "total_payment": 457322522.89, "avg_interest_rate": 13.69, "avg_loan_amount": 14065.62, "bad_loan_count": 6123, "bad_loan_rate_pct": 17.65}, {"issue_month": "2016-08", "loan_count": 36280, "funded_amount": 517053650.0, "total_payment": 478519733.87, "avg_interest_rate": 13.65, "avg_loan_amount": 14251.75, "bad_loan_count": 6224, "bad_loan_rate_pct": 17.16}, {"issue_month": "2016-09", "loan_count": 28144, "funded_amount": 399512400.0, "total_payment": 365175674.59, "avg_interest_rate": 13.87, "avg_loan_amount": 14195.3, "bad_loan_count": 4501, "bad_loan_rate_pct": 15.99}, {"issue_month": "2016-10", "loan_count": 32772, "funded_amount": 464760675.0, "total_payment": 421268723.68, "avg_interest_rate": 13.57, "avg_loan_amount": 14181.64, "bad_loan_count": 4627, "bad_loan_rate_pct": 14.12}, {"issue_month": "2016-11", "loan_count": 34591, "funded_amount": 492691125.0, "total_payment": 433647720.76, "avg_interest_rate": 13.55, "avg_loan_amount": 14243.33, "bad_loan_count": 4994, "bad_loan_rate_pct": 14.44}, {"issue_month": "2016-12", "loan_count": 36183, "funded_amount": 507872775.0, "total_payment": 439069171.89, "avg_interest_rate": 13.83, "avg_loan_amount": 14036.23, "bad_loan_count": 5337, "bad_loan_rate_pct": 14.75}, {"issue_month": "2017-01", "loan_count": 31835, "funded_amount": 470400950.0, "total_payment": 397678836.02, "avg_interest_rate": 13.57, "avg_loan_amount": 14776.22, "bad_loan_count": 4142, "bad_loan_rate_pct": 13.01}, {"issue_month": "2017-02", "loan_count": 27763, "funded_amount": 417331475.0, "total_payment": 339959586.13, "avg_interest_rate": 13.39, "avg_loan_amount": 15031.93, "bad_loan_count": 3480, "bad_loan_rate_pct": 12.53}, {"issue_month": "2017-03", "loan_count": 37181, "funded_amount": 550237050.0, "total_payment": 433072814.06, "avg_interest_rate": 13.18, "avg_loan_amount": 14798.88, "bad_loan_count": 4361, "bad_loan_rate_pct": 11.73}, {"issue_month": "2017-04", "loan_count": 29683, "funded_amount": 437930725.0, "total_payment": 332271996.73, "avg_interest_rate": 13.3, "avg_loan_amount": 14753.59, "bad_loan_count": 3544, "bad_loan_rate_pct": 11.94}, {"issue_month": "2017-05", "loan_count": 37681, "funded_amount": 549518775.0, "total_payment": 402732273.93, "avg_interest_rate": 13.29, "avg_loan_amount": 14583.44, "bad_loan_count": 4445, "bad_loan_rate_pct": 11.8}, {"issue_month": "2017-06", "loan_count": 38087, "funded_amount": 550982575.0, "total_payment": 388751713.76, "avg_interest_rate": 13.26, "avg_loan_amount": 14466.42, "bad_loan_count": 4188, "bad_loan_rate_pct": 11.0}, {"issue_month": "2017-07", "loan_count": 39415, "funded_amount": 569393925.0, "total_payment": 384705522.99, "avg_interest_rate": 13.43, "avg_loan_amount": 14446.12, "bad_loan_count": 4251, "bad_loan_rate_pct": 10.79}, {"issue_month": "2017-08", "loan_count": 43573, "funded_amount": 620409250.0, "total_payment": 404693745.63, "avg_interest_rate": 13.24, "avg_loan_amount": 14238.39, "bad_loan_count": 4292, "bad_loan_rate_pct": 9.85}, {"issue_month": "2017-09", "loan_count": 39713, "funded_amount": 601398225.0, "total_payment": 367149304.19, "avg_interest_rate": 13.76, "avg_loan_amount": 15143.61, "bad_loan_count": 4095, "bad_loan_rate_pct": 10.31}, {"issue_month": "2017-10", "loan_count": 38151, "funded_amount": 577822025.0, "total_payment": 336305094.74, "avg_interest_rate": 13.21, "avg_loan_amount": 15145.66, "bad_loan_count": 3336, "bad_loan_rate_pct": 8.74}, {"issue_month": "2017-11", "loan_count": 42343, "funded_amount": 645542600.0, "total_payment": 355084266.55, "avg_interest_rate": 12.78, "avg_loan_amount": 15245.56, "bad_loan_count": 3192, "bad_loan_rate_pct": 7.54}, {"issue_month": "2017-12", "loan_count": 38154, "funded_amount": 593989500.0, "total_payment": 305158209.17, "avg_interest_rate": 12.65, "avg_loan_amount": 15568.21, "bad_loan_count": 2852, "bad_loan_rate_pct": 7.47}, {"issue_month": "2018-01", "loan_count": 36347, "funded_amount": 584275125.0, "total_payment": 280278479.03, "avg_interest_rate": 12.39, "avg_loan_amount": 16074.92, "bad_loan_count": 2245, "bad_loan_rate_pct": 6.18}, {"issue_month": "2018-02", "loan_count": 32746, "funded_amount": 533093100.0, "total_payment": 235859034.32, "avg_interest_rate": 12.46, "avg_loan_amount": 16279.64, "bad_loan_count": 1880, "bad_loan_rate_pct": 5.74}, {"issue_month": "2018-03", "loan_count": 38771, "funded_amount": 624413475.0, "total_payment": 254618312.57, "avg_interest_rate": 12.43, "avg_loan_amount": 16105.17, "bad_loan_count": 2070, "bad_loan_rate_pct": 5.34}, {"issue_month": "2018-04", "loan_count": 42928, "funded_amount": 685339900.0, "total_payment": 251489555.98, "avg_interest_rate": 12.53, "avg_loan_amount": 15964.87, "bad_loan_count": 2094, "bad_loan_rate_pct": 4.88}, {"issue_month": "2018-05", "loan_count": 46311, "funded_amount": 733698150.0, "total_payment": 246085201.76, "avg_interest_rate": 12.59, "avg_loan_amount": 15842.85, "bad_loan_count": 1959, "bad_loan_rate_pct": 4.23}, {"issue_month": "2018-06", "loan_count": 41533, "funded_amount": 661391150.0, "total_payment": 196154629.19, "avg_interest_rate": 12.56, "avg_loan_amount": 15924.47, "bad_loan_count": 1398, "bad_loan_rate_pct": 3.37}, {"issue_month": "2018-07", "loan_count": 43089, "funded_amount": 688012100.0, "total_payment": 180912399.73, "avg_interest_rate": 13.08, "avg_loan_amount": 15967.23, "bad_loan_count": 1057, "bad_loan_rate_pct": 2.45}, {"issue_month": "2018-08", "loan_count": 46079, "funded_amount": 739736100.0, "total_payment": 163658273.26, "avg_interest_rate": 12.99, "avg_loan_amount": 16053.65, "bad_loan_count": 775, "bad_loan_rate_pct": 1.68}, {"issue_month": "2018-09", "loan_count": 39026, "funded_amount": 635394775.0, "total_payment": 116714590.9, "avg_interest_rate": 12.78, "avg_loan_amount": 16281.32, "bad_loan_count": 540, "bad_loan_rate_pct": 1.38}, {"issue_month": "2018-10", "loan_count": 46305, "funded_amount": 746131475.0, "total_payment": 107978628.74, "avg_interest_rate": 12.75, "avg_loan_amount": 16113.41, "bad_loan_count": 428, "bad_loan_rate_pct": 0.92}, {"issue_month": "2018-11", "loan_count": 41973, "funded_amount": 666934725.0, "total_payment": 74921907.09, "avg_interest_rate": 13.08, "avg_loan_amount": 15889.61, "bad_loan_count": 224, "bad_loan_rate_pct": 0.53}, {"issue_month": "2018-12", "loan_count": 40134, "funded_amount": 637843075.0, "total_payment": 50077492.13, "avg_interest_rate": 12.98, "avg_loan_amount": 15892.84, "bad_loan_count": 113, "bad_loan_rate_pct": 0.28}]};
+
+    const money = value => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0}).format(value);
+    const pct = value => `${Number(value).toFixed(2)}%`;
+    const shortMoney = value => {
+      if (value >= 1_000_000_000) return `$${(value / 1_000_000_000).toFixed(2)}B`;
+      if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(1)}M`;
+      return money(value);
+    };
+
+    function svgBarChart(containerId, rows, labelKey, valueKey, secondaryKey) {
+      const container = document.getElementById(containerId);
+      const width = container.clientWidth || 700;
+      const height = Math.max(300, rows.length * 40 + 60);
+      const maxValue = Math.max(...rows.map(r => Number(r[valueKey]) || 0), 1);
+      const maxSecondary = secondaryKey ? Math.max(...rows.map(r => Number(r[secondaryKey]) || 0), 1) : 1;
+      const left = 130;
+      const chartWidth = width - left - 40;
+      const barHeight = 20;
+      const gap = 16;
+
+      let bars = '';
+      rows.forEach((row, index) => {
+        const y = 20 + index * (barHeight + gap);
+        const barWidth = (Number(row[valueKey]) / maxValue) * chartWidth;
+        const markerX = left + ((Number(row[secondaryKey] || 0) / maxSecondary) * chartWidth);
+        bars += `
+          <text x="0" y="${y + 15}" font-size="13" fill="#5f6b7a">${row[labelKey]}</text>
+          <rect x="${left}" y="${y}" width="${barWidth}" height="${barHeight}" rx="10" fill="#0f766e" opacity="0.82"></rect>
+          <circle cx="${markerX}" cy="${y + barHeight / 2}" r="6" fill="#b91c1c"></circle>
+          <text x="${left + barWidth + 10}" y="${y + 15}" font-size="12" fill="#1f2a37">${shortMoney(Number(row[valueKey]))} / ${pct(Number(row[secondaryKey] || 0))}</text>
+        `;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" aria-label="${containerId}">
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function svgLineChart(containerId, rows) {
+      const container = document.getElementById(containerId);
+      const width = container.clientWidth || 700;
+      const height = 320;
+      const padding = 36;
+      const innerWidth = width - padding * 2;
+      const innerHeight = height - padding * 2;
+      const maxFunded = Math.max(...rows.map(r => Number(r.funded_amount) || 0), 1);
+      const maxBad = Math.max(...rows.map(r => Number(r.bad_loan_rate_pct) || 0), 1);
+
+      const fundedPoints = rows.map((row, i) => {
+        const x = padding + (i * innerWidth / Math.max(rows.length - 1, 1));
+        const y = padding + innerHeight - ((Number(row.funded_amount) || 0) / maxFunded) * innerHeight;
+        return `${x},${y}`;
+      }).join(' ');
+
+      const badPoints = rows.map((row, i) => {
+        const x = padding + (i * innerWidth / Math.max(rows.length - 1, 1));
+        const y = padding + innerHeight - ((Number(row.bad_loan_rate_pct) || 0) / maxBad) * innerHeight;
+        return `${x},${y}`;
+      }).join(' ');
+
+      const labels = rows.filter((_, i) => i % Math.ceil(rows.length / 8) === 0 || i === rows.length - 1).map((row, i, list) => {
+        const index = rows.indexOf(row);
+        const x = padding + (index * innerWidth / Math.max(rows.length - 1, 1));
+        return `<text x="${x}" y="${height - 10}" text-anchor="middle" font-size="11" fill="#5f6b7a">${row.issue_month}</text>`;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}">
+          <rect x="${padding}" y="${padding}" width="${innerWidth}" height="${innerHeight}" fill="#fffaf3" stroke="#ddd5c7"></rect>
+          <polyline fill="none" stroke="#0f766e" stroke-width="3" points="${fundedPoints}"></polyline>
+          <polyline fill="none" stroke="#d97706" stroke-width="3" points="${badPoints}"></polyline>
+          ${labels}
+          <text x="${padding}" y="18" font-size="12" fill="#0f766e">Funded amount</text>
+          <text x="${width - 120}" y="18" font-size="12" fill="#d97706">Bad-loan rate</text>
+        </svg>
+      `;
+    }
+
+    function renderTable(targetId, rows, columns) {
+      const table = document.getElementById(targetId);
+      const head = `<thead><tr>${columns.map(col => `<th>${col.label}</th>`).join('')}</tr></thead>`;
+      const body = `<tbody>${rows.map(row => `<tr>${columns.map(col => `<td>${col.format(row[col.key])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      table.innerHTML = head + body;
+    }
+
+    svgBarChart('statusChart', data.status.slice(0, 8), 'loan_status', 'funded_amount', 'bad_loan_rate_pct');
+    svgBarChart('gradeChart', data.grades, 'grade', 'funded_amount', 'bad_loan_rate_pct');
+    svgLineChart('trendChart', data.monthly);
+
+    renderTable('stateTable', data.states, [
+      { key: 'addr_state', label: 'State', format: v => v },
+      { key: 'funded_amount', label: 'Funded', format: v => shortMoney(Number(v)) },
+      { key: 'bad_loan_rate_pct', label: 'Bad Rate', format: v => pct(v) },
+    ]);
+
+    renderTable('purposeTable', data.purposes, [
+      { key: 'purpose', label: 'Purpose', format: v => v },
+      { key: 'funded_amount', label: 'Funded', format: v => shortMoney(Number(v)) },
+      { key: 'loan_count', label: 'Loans', format: v => Number(v).toLocaleString('en-US') },
+    ]);
+  </script>
+</body>
+</html>
